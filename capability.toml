@@ -1,0 +1,43 @@
+id = "aie"
+version = "0.1.0"
+protocol = 1
+entry = "src/aie.js"
+operations = ["interactive.validate", "interactive.preview", "interactive.export", "interactive.deliver"]
+permissions = []
+
+[meta]
+name = "AIE 互动作品引擎"
+summary = "校验互动作品 JSON，生成可离线使用的 HTML。需要 Node.js 20+。"
+
+[meta.operations]
+"interactive.validate" = "校验模型和参数"
+"interactive.preview" = "生成待审作品及预览"
+"interactive.export" = "导出源文件与独立 HTML"
+"interactive.deliver" = "仅供制作流程交付已接受的作品"
+
+[operation_specs."interactive.validate"]
+title = "校验互动作品"
+external = "none"
+input_kinds = ["document"]
+
+[operation_specs."interactive.preview"]
+title = "预览互动作品"
+external = "none"
+input_kinds = ["document"]
+review = true
+review_artifact = "interactive_source"
+
+[operation_specs."interactive.export"]
+title = "导出互动作品"
+external = "none"
+input_kinds = ["document"]
+
+[operation_specs."interactive.deliver"]
+title = "交付已审核的互动作品"
+external = "none"
+
+[pipelines.interactive]
+stages = [
+  { id = "preview", operation = "interactive.preview", review = true, artifact = "interactive_source" },
+  { id = "export", operation = "interactive.deliver", context = ["artifact"], artifact = "interactive_html" }
+]

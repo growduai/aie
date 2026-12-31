@@ -3,5 +3,5 @@
   "private": true,
   "type": "module",
   "engines": {"node": ">=20"},
-  "scripts": {"test": "node --test", "build": "node src/build.js"}
+  "scripts": {"package": "node src/package.js", "test": "node --test", "build": "node src/build.js"}
 }

@@ -1,0 +1,41 @@
+name: Package AIE
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm test
+      - run: npm run build
+      - run: npm run package
+      - name: Archive and test extracted plugin
+        run: python ci/archive.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aie-${{ runner.os }}-${{ github.sha }}
+          path: dist/archives/*
+          if-no-files-found: error
