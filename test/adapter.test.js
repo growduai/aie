@@ -111,3 +111,15 @@ test('AIP 宿主联调',{skip:!process.env.AIP_BIN},t=>{
   assert.equal(readFileSync(out,'utf8'),render(JSON.parse(body)));
   assert.throws(exportFile);
 });
+
+test('chat contract describes actual controls and observation limits', async () => {
+  const {controls} = await import('../src/core.js');
+  const description = readFileSync('capability.toml','utf8').split('chat_document = """')[1].split('"""')[0];
+  assert.ok(Buffer.byteLength(description) <= 2048);
+  for (const [model, fields] of Object.entries(controls)) {
+    assert.ok(description.includes(model));
+    for (const key of Object.keys(fields)) assert.ok(description.includes(key+':'));
+  }
+  assert.match(description,/物理页总数与父任务可见的修改次数，无读页/);
+  assert.match(description,/仅支持平抛/);
+});

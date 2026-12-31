@@ -64,3 +64,7 @@ AIP_BIN=aip AIE_DIR=dist/aie npm test
 ## 对话文档提案
 
 0.2 的 interactive.preview 显式声明 chat_document。模型生成的文档在 AIP 中先作为待确认任务保存。点击执行才调用插件，交付前依旧需要核对作品。copy 可附带 1 至 20 个 shots，每项包含 title、text 和 inputs。后续配音按分镜顺序取 text，渲染按每项 inputs 计算，不从网页当前滑块位置推断。examples/narrated.json 仅作格式示例。旧版不带分镜的作品仍可预览和导出。
+
+### 对话中的能力边界
+
+0.2.1 在 interactive.preview 的 chat_document 中声明可操作项与可观察结果。copy 展示写入后的物理页数和修改可见性，projectile 仅模拟平抛。题目文字不会改变控件。宿主传递能力说明，模型判断是否满足用户目标。更新说明后需重新打包并在宿主中核对新版本，旧提案仍绑定原能力摘要。
