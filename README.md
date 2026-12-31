@@ -19,7 +19,7 @@ npm run build
 | [平抛运动](examples/flight.json) | 改变水平速度并播放，对比落地时间 | dist/flight.html |
 | [写时复制](examples/pages.json) | 改变页数与共享方式，核对物理页总数 | dist/pages.html |
 
-先读[创作与运行时设计](docs/design.md)和[AIP 安装与制作流程](docs/aip.md)。当前只提供三个内置模型，新增模型仍需工程实现。自然语言生成和发布尚未接入。
+先读[创作与运行时设计](docs/design.md)和[AIP 安装与制作流程](docs/aip.md)。当前只提供三个内置模型，新增模型仍需工程实现。在支持文档提案的 AIP 中，模型可根据对话提出作品方案。AIE 只校验和渲染，不直接调用模型或发布。
 
 ## CI 打包
 

@@ -1,5 +1,5 @@
 id = "aie"
-version = "0.1.0"
+version = "0.2.0"
 protocol = 1
 entry = "src/aie.js"
 operations = ["interactive.validate", "interactive.preview", "interactive.export", "interactive.deliver"]
@@ -22,6 +22,7 @@ input_kinds = ["document"]
 
 [operation_specs."interactive.preview"]
 title = "预览互动作品"
+chat_document = """生成可离线互动的实验预览。text 为 JSON 字符串。对象必填 version=1、model、title、task、explanation、inputs。三个文本各 1 至 500 字。model 和 inputs 可选组合为 copy {writes:0..6,shared:0或1}（6 个初始物理页，私有复制，或共享写入）、quadratic {a:-3..3 步长0.5,b:-4..4,c:-4..4}、projectile {speed:0..30,height:1..50}。未标步长为整数。需要讲解视频且使用 copy 时，根据用户目标自主设计 shots 数组，每项严格为 {title,text,inputs}，标题 1 至 14 字，讲解 1 至 32 字，inputs 为该镜头的 copy 参数。1 至 20 个镜头，内容须与实验结果一致。其他模型不支持视频。仅生成待审预览，不执行配音。"""
 external = "none"
 input_kinds = ["document"]
 review = true

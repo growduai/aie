@@ -8,7 +8,23 @@ export function validate(scene) {
   const exact = (obj, keys) => obj && typeof obj === 'object' && !Array.isArray(obj)
     && Object.keys(obj).length === keys.length && keys.every(k => Object.hasOwn(obj,k));
   const texts = ['title','task','explanation'];
-  if (!exact(scene,['version','model','inputs',...texts]) || scene.version !== 1 ||
+  const keys = ['version','model','inputs',...texts];
+  if (scene && Object.hasOwn(scene,'shots')) {
+    keys.push('shots');
+    if (scene.model!=='copy' || !Array.isArray(scene.shots) || !scene.shots.length || scene.shots.length>20)
+      throw Error('此模型不支持分镜或数量超出 1 至 20');
+    const {shots,...base}=scene;
+    for (const shot of shots) {
+      if (!exact(shot,['title','text','inputs'])) throw Error('分镜字段错误');
+      for (const [key,max] of [['title',14],['text',32]]) {
+        const s=shot[key];
+        if (typeof s!=='string' || !s.trim() || Array.from(s).length>max || /[\x00-\x1f]/.test(s))
+          throw Error('分镜 '+key+' 无效或超长');
+      }
+      validate({...base,inputs:shot.inputs});
+    }
+  }
+  if (!exact(scene,keys) || scene.version !== 1 ||
       typeof scene.model !== 'string' || !Object.hasOwn(controls,scene.model))
     throw Error('检查作品字段、version 与 model');
   for (const k of texts)
